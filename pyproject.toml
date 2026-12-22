@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handscrawl"
+version = "0.1.0"
+description = "Realistic handwriting drawn stroke by stroke, never the same twice"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy>=1.24", "pillow>=10"]
+keywords = ["handwriting", "generator", "pdf", "svg", "procedural"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+handscrawl = "handscrawl.__main__:main"
+
+[tool.setuptools]
+packages = ["handscrawl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

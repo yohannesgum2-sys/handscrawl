@@ -1,0 +1,27 @@
+# Kalman filters, in plain words
+
+A robot never knows exactly where it is. It keeps a guess, and a number that says how much it trusts that guess. Every time it moves the guess gets a little worse, and every time it looks around the guess gets a little better.
+
+## 1. Moving makes us less sure
+
+Suppose the robot drives forward with some noise in the wheels. The mean moves and the variance grows:
+  μ_{t} = μ_{t-1} + u_{t} = 2.0 + 1.0 = 3.0
+  σ_{t}^{2} = σ_{t-1}^{2} + R = 0.50 + 0.25 = 0.75
+
+## 2. Looking makes us more sure
+
+The gain K says how far to move toward the measurement z = 3.6 when the sensor noise is Q = 0.25:
+  K = \frac{σ^{2}}{σ^{2} + Q} = \frac{0.75}{0.75 + 0.25} = 0.75
+  μ = 3.0 + 0.75 × (3.6 - 3.0) = **3.45**
+  σ = \sqrt{(1 - 0.75) × 0.75} ≈ 0.43
+
+- If the sensor is perfect, Q -> 0 and K -> 1.
+- If the sensor is useless, K -> 0 and we ~~trust~~ ignore it.
+
+| Step | Mean | Variance | What happened |
+|---|---|---|---|
+| Start | 2.00 | 0.50 | first guess |
+| Predict | 3.00 | 0.75 | drove forward, less sure now |
+| Update | 3.45 | 0.19 | saw the wall, more sure |
+
+The quick brown fox jumps over the lazy dog, just to check every letter. Naïve café, señor, Zürich!
