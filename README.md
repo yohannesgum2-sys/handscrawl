@@ -25,6 +25,10 @@ handscrawl notes.txt -o notes.pdf --hand 11 --paper ruled --ink black --scan
 handscrawl notes.txt -o notes.svg --slant 0.3 --cursive 1 --mess 1.8
 ```
 
+Pick a pen with `--ink`: blue, black, red, green, purple, pink, orange or teal.
+
+![The pen colours](examples/colors.png)
+
 `--hand` keeps the person but still writes fresh each time. Add `--seed` to repeat a page exactly. Output can be `.pdf`, `.png`, `.jpg` or `.svg`. `handscrawl --help` lists everything, including page size, letter size and crossed-out slips (`--mistakes 0.02`).
 
 ![A ruled, scanned page](examples/page.png)

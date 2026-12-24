@@ -18,7 +18,7 @@ def main(argv=None) -> int:
     p.add_argument("--hand", type=int, metavar="N", help="which writer: the same number is the same person")
     p.add_argument("--seed", type=int, help="repeat an exact result")
     p.add_argument("--paper", choices=PAPERS, default="plain")
-    p.add_argument("--ink", choices=INKS, default="blue")
+    p.add_argument("--ink", choices=INKS, default="blue", help="pen colour")
     p.add_argument("--page", choices=SIZES, default="a4", help="paper size")
     p.add_argument("--size", type=float, default=2.1, metavar="MM", help="height of a small letter")
     p.add_argument("--line", type=float, default=8.0, metavar="MM", help="line spacing")

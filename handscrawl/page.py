@@ -11,7 +11,10 @@ from .hand import Hand
 from .markup import Block, Word, parse_document, parse_words
 from .writer import Box, Ink, Writer
 
-INKS = {"blue": (28, 42, 132), "black": (32, 32, 38), "red": (178, 30, 40), "green": (18, 98, 62)}
+INKS = {
+    "blue": (28, 42, 132), "black": (32, 32, 38), "red": (178, 30, 40), "green": (18, 98, 62),
+    "purple": (92, 38, 140), "pink": (205, 50, 120), "orange": (212, 98, 20), "teal": (10, 112, 122),
+}
 SIZES = {"a4": (210.0, 297.0), "a5": (148.0, 210.0), "letter": (215.9, 279.4)}
 PAPERS = ("plain", "ruled", "grid")
 

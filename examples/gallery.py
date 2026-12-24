@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 from handscrawl import Document, Hand, Style
+from handscrawl.page import INKS
 
 OUT = Path(__file__).parent
 TEXT = ("The quick brown fox jumps over the lazy dog, then sits down and thinks about it for a while. "
@@ -30,3 +31,5 @@ if __name__ == "__main__":
     first = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     stack([strip(TEXT, Hand.random(n), 2.9, 5) for n in range(first, first + 6)], OUT / "writers.png")
     stack([strip("banana letter needed " * 6, Hand.random(first), 3, 5)], OUT / "repeats.png")
+    stack([strip(f"This one is written with the {pen} pen.", Hand.random(first), 1.9, 5, ink=pen)
+           for pen in INKS], OUT / "colors.png")

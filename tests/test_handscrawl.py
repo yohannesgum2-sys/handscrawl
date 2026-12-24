@@ -7,6 +7,7 @@ from handscrawl import Document, Hand, Style
 from handscrawl.__main__ import main
 from handscrawl.glyphs import RAW
 from handscrawl.markup import Node, parse_document, parse_inline, parse_words
+from handscrawl.page import INKS
 from handscrawl.writer import Writer
 
 
@@ -107,3 +108,17 @@ def test_command_line_outputs(tmp_path, capsys):
     assert main([str(tmp_path / "missing.txt")]) == 1
     assert main([str(src), "-o", str(tmp_path / "x.doc")]) == 1
     capsys.readouterr()
+
+
+@pytest.mark.parametrize("name", INKS)
+def test_pen_colour_reaches_the_page(name):
+    doc = Document("ink", Hand.random(1), Style(size="a5", ink=name, dpi=100), seed=1)
+    px = np.asarray(doc.images()[0]).reshape(-1, 3).astype(int)
+    darkest = px[px.sum(axis=1).argmin()]
+    assert np.abs(darkest - INKS[name]).max() < 45
+    assert f"rgb{INKS[name]}" in doc.svg()
+
+
+def test_unknown_pen_is_refused():
+    with pytest.raises(ValueError, match="ink must be"):
+        Style(ink="nope")
